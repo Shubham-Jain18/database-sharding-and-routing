@@ -1,0 +1,31 @@
+version: '3.8'
+
+x-mysql-common: &mysql-common
+  image: mysql:8.0
+  environment:
+    MYSQL_ROOT_PASSWORD: ${DBPASS}
+    MYSQL_DATABASE: ${DBNAME}
+  volumes:
+    - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+services:
+  shard1:
+    <<: *mysql-common
+    ports:
+      - "${SHARD1_PORT}:3306"
+  shard2:
+    <<: *mysql-common
+    ports:
+      - "${SHARD2_PORT}:3306"
+  shard3:
+    <<: *mysql-common
+    ports:
+      - "${SHARD3_PORT}:3306"
+  shard4:
+    <<: *mysql-common
+    ports:
+      - "${SHARD4_PORT}:3306"
+  shard5:
+    <<: *mysql-common
+    ports:
+      - "${SHARD5_PORT}:3306"
